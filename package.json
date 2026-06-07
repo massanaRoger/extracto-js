@@ -16,10 +16,10 @@
   "homepage": "https://getextracto.dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/getextracto/extracto-js.git"
+    "url": "git+https://github.com/massanaRoger/extracto-js.git"
   },
   "bugs": {
-    "url": "https://github.com/getextracto/extracto-js/issues"
+    "url": "https://github.com/massanaRoger/extracto-js/issues"
   },
   "license": "MIT",
   "author": "Extracto",
