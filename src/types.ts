@@ -40,6 +40,31 @@ export interface ExtractResult<T> {
   meta: ExtractMeta;
 }
 
+// --- Async jobs --------------------------------------------------------------
+
+export type JobStatus = 'pending' | 'processing' | 'success' | 'failed';
+
+/** Returned by createJob: the job id and where to poll its status. */
+export interface JobAccepted {
+  id: string;
+  status: 'pending';
+  statusUrl: string;
+}
+
+/** A job's current state (camelCase view of the /v1/jobs payload). */
+export interface Job {
+  id: string;
+  status: JobStatus;
+  url: string;
+  /** Extracted data once the job succeeds, else null. */
+  result: Record<string, unknown> | null;
+  /** Stable error code on failure, else null. */
+  error: string | null;
+  creditsUsed: number | null;
+  createdAt: number;
+  completedAt: number | null;
+}
+
 // --- Static inference: schema field -> TypeScript type -----------------------
 
 /** Infer the TS type of a single schema field, whether zod or shorthand. */

@@ -129,6 +129,56 @@ new Extracto({
 
 Works anywhere there is a `fetch`: Node 18+, Deno, Bun, browsers, and Cloudflare Workers.
 
+## Few-shot examples
+
+Pass up to 3 correctly shaped `examples` to anchor the output format (decimal style,
+units, date format). Each `output` must match your schema.
+
+```ts
+const data = await client.extract({
+  url: 'https://example.com/product/42',
+  schema: { title: z.string(), price: z.number() },
+  examples: [
+    { url: 'https://example.com/product/1', output: { title: 'Sample', price: 12.5 } },
+  ],
+});
+```
+
+## Async jobs
+
+For heavy or anti-bot pages, submit a job instead of blocking. You get an id back
+immediately; poll it or receive a signed webhook when it finishes.
+
+```ts
+const { id } = await client.createJob({
+  url: 'https://example.com/slow-page',
+  schema: { title: z.string() },
+  webhookUrl: 'https://your-app.com/extracto/callback', // optional
+});
+
+const job = await client.getJob(id);
+if (job.status === 'success') console.log(job.result);
+
+await client.listJobs();    // recent jobs, newest first
+await client.cancelJob(id); // cancel while still pending
+```
+
+### Verifying webhook deliveries
+
+Each delivery carries an `X-Extracto-Signature` header. Verify it with your endpoint
+secret before trusting the body:
+
+```ts
+import { verifyWebhookSignature } from 'extracto';
+
+const ok = await verifyWebhookSignature(
+  process.env.EXTRACTO_WEBHOOK_SECRET!,
+  rawBody, // the exact request body bytes
+  req.headers['x-extracto-signature'],
+);
+if (!ok) return res.status(400).end();
+```
+
 ## License
 
 MIT

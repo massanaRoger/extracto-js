@@ -2,6 +2,8 @@ export { Extracto } from './client';
 export type {
   ExtractoOptions,
   ExtractParams,
+  ExtractExample,
+  CreateJobParams,
   FetchLike,
 } from './client';
 export { ExtractoError } from './errors';
@@ -11,6 +13,11 @@ export type {
   UpgradeHint,
 } from './errors';
 export { toWireSchema } from './schema';
+export {
+  verifyWebhookSignature,
+  SIGNATURE_HEADER,
+} from './webhook';
+export type { VerifyWebhookOptions } from './webhook';
 export type {
   WireType,
   WireDescriptor,
@@ -20,4 +27,7 @@ export type {
   InferField,
   InferSchema,
   SchemaLike,
+  JobStatus,
+  JobAccepted,
+  Job,
 } from './types';
